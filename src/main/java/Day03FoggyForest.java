@@ -26,15 +26,8 @@ public class Day03FoggyForest {
 
         String data = map.replaceAll("\n", "");
 
-        int limit = data.length() - 1;
+        int limit = data.length() - 1; // The Maximum possible index
 
-
-
-
-
-        // Create a Matrix of the individual characters of the String, discarding the new lines
-
-        //int[][] matrix = new int[lineLength][numRows];
 
         // Find the first '#' on a row. This is the candidate for the top left corner of a potential square.
         // Find the distance to the next '#' on that row. This is the vertex length of the potential square.
@@ -47,33 +40,37 @@ public class Day03FoggyForest {
 
         int squaresCount = 0;
 
-        //TODO: At present, this does not factor in the multiline nature of the grid.
-        //      Need to ensure point 2 is on the same row as point 1
 
         for (int i = 0; i < data.length(); i++) {
+
             System.out.println("Checking index: " + i);
+
+
+            // Square can't be formed from bottom row
             if (i + lineLength > limit){
                 System.out.println("\tIndex is on final row. Ending Loop.");
                 break;
             }
+
+            // Square can't be formed from trailing edge
             if (i+1 % lineLength == 0){
-                System.out.println("\tIndex is on edge. Continuing Loop.");
+                System.out.println("\tIndex is on trailing edge. Continuing Loop.");
                 continue;
             }
-            if (data.charAt(i) == '#'){
-                System.out.println("\tFirst '#' found.");
+            if (data.charAt(i) == '#'){ //top left
+                System.out.println("\tFirst '#' found at index: " + i);
 
-                int remainingCharactersOnLine = lineLength - (i % lineLength); //TODO: Fix this
+                int remainingCharactersOnLine = lineLength - (i % lineLength);
 
-                for (int range = 1; range < remainingCharactersOnLine; range++){
+                for (int length = 1; length < remainingCharactersOnLine; length++){
 
-                    int p2Candidate = i + range;
+                    int p2Candidate = i + length; // top right
 
                     if (data.charAt(p2Candidate) == '#'){
 
                         System.out.println("\tSecond '#' found at index: " + p2Candidate);
 
-                        int p3Candidate = i + (range * lineLength);
+                        int p3Candidate = i + (length * lineLength); // bottom left
 
                         if (p3Candidate > limit){
                             System.out.println("\t\tCandidate for Third '#' exceeds scope");
@@ -82,11 +79,14 @@ public class Day03FoggyForest {
 
                         if (data.charAt(p3Candidate) == '#'){
                             System.out.println("\tThird '#' found at index: " + p3Candidate);
-                            int p4Candidate = p3Candidate + range;
+
+                            int p4Candidate = p3Candidate + length; // bottom right
+
                             if (p4Candidate > limit) {
                                 System.out.println("\t\tCandidate for Fourth '#' exceeds scope");
                                 break;
                             }
+
                             if (data.charAt(p4Candidate) == '#'){
                                 System.out.println("\tFourth '#' found at index: " + p4Candidate);
                                 squaresCount++;
